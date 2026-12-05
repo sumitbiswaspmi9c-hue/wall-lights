@@ -23,7 +23,7 @@ interface Form {
   address2: string;
   city: string;
   postcode: string;
-  country: string;
+  state: string;
   method: ShippingId;
   cardName: string;
   cardNumber: string;
@@ -41,7 +41,7 @@ const EMPTY: Form = {
   address2: "",
   city: "",
   postcode: "",
-  State: "West Bengal",
+  state: "West Bengal",
   method: "standard",
   cardName: "",
   cardNumber: "",
@@ -253,8 +253,8 @@ export function CheckoutFlow() {
                     <Field label="City" name="city" autoComplete="address-level2" value={form.city} onChange={(v) => set("city", v)} error={errors.city} />
                     <Field label="Postal code" name="postcode" autoComplete="postal-code" value={form.postcode} onChange={(v) => set("postcode", v)} error={errors.postcode} />
                     <label className="block pt-2">
-                      <span className="t-caption text-fg-3">Country</span>
-                      <select name="country" autoComplete="country-name" value={form.country} onChange={(e) => set("country", e.target.value)} className="field cursor-pointer pt-2">
+                      <span className="t-caption text-fg-3">State</span>
+                      <select name="state" autoComplete="address-level1" value={form.state} onChange={(e) => set("state", e.target.value)} className="field cursor-pointer pt-2">
                         {STATES.map((c) => (
                           <option key={c}>{c}</option>
                         ))}
@@ -331,7 +331,7 @@ export function CheckoutFlow() {
                   <dl className="divide-y divide-line border-y border-line">
                     {[
                       ["Contact", `${form.firstName} ${form.lastName} · ${form.email}`, 0],
-                      ["Deliver to", [form.address, form.address2, `${form.postcode} ${form.city}`, form.country].filter(Boolean).join(", "), 1],
+                      ["Deliver to", [form.address, form.address2, `${form.postcode} ${form.city}`, form.state].filter(Boolean).join(", "), 1],
                       ["Method", SHIPPING_METHODS.find((m) => m.id === form.method)!.label, 1],
                       ["Payment", `Card ending ${form.cardNumber.replace(/\D/g, "").slice(-4)}`, 2],
                     ].map(([k, v, s]) => (
